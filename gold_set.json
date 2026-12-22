@@ -1,0 +1,128 @@
+
+[
+  {
+    "id": "Q01",
+    "group": "direct",
+    "query": "My product search endpoint does not sanitize the search term before inserting it into a SQL WHERE clause.",
+    "relevant_ids": ["T-001"],
+    "reasons": {
+      "T-001": "The record describes raw user-provided search input being concatenated into an SQL statement."
+    }
+  },
+  {
+    "id": "Q02",
+    "group": "direct",
+    "query": "My app does not regenerate the session identifier after login.",
+    "relevant_ids": ["T-005"],
+    "reasons": {
+      "T-005": "The record describes reusing the pre-authentication session identifier after successful login."
+    }
+  },
+  {
+    "id": "Q03",
+    "group": "direct",
+    "query": "My webhook integration lets the backend fetch user-provided URLs without checking whether they point to internal network addresses.",
+    "relevant_ids": ["T-007"],
+    "reasons": {
+      "T-007": "The record specifically describes unrestricted customer-supplied webhook URLs reaching internal cloud metadata services."
+    }
+  },
+  {
+    "id": "Q04",
+    "group": "direct",
+    "query": "I can access any user's profile information by changing the user ID in the profile API request.",
+    "relevant_ids": ["T-017"],
+    "reasons": {
+      "T-017": "The record describes a profile endpoint returning another user's PII without checking the caller's authorization."
+    }
+  },
+  {
+    "id": "Q05",
+    "group": "direct",
+    "query": "The delete button is hidden in the frontend for non-admin users, but the backend API does not check their role.",
+    "relevant_ids": ["T-024"],
+    "reasons": {
+      "T-024": "The record describes an admin action protected only by a frontend visibility check, with no backend role enforcement."
+    }
+  },
+  {
+    "id": "Q06",
+    "group": "semantic",
+    "query": "An attacker who obtains a copy of our account database could test an enormous number of candidate secrets offline in a relatively short time. Our current implementation was deliberately designed to make each account-secret comparison inexpensive.",
+    "relevant_ids": ["T-027"],
+    "reasons": {
+      "T-027": "The query describes the consequence of using a computationally inexpensive password hashing scheme. The record identifies unsalted MD5 as enabling efficient offline password cracking."
+    }
+  },
+  {
+    "id": "Q07",
+    "group": "semantic",
+    "query": "A compromised machine inside our private environment could impersonate another internal service, and our application would have no reliable way to distinguish the counterfeit from the legitimate one. We assumed that systems behind our network boundary were inherently trustworthy.",
+    "relevant_ids": ["T-029"],
+    "reasons": {
+      "T-029": "The query describes accepting an impersonated internal service without establishing its authenticity. The record covers disabled TLS certificate validation."
+    }
+  },
+  {
+    "id": "Q08",
+    "group": "semantic",
+    "query": "A contractor with legitimate access to one client's workspace can obtain confidential material belonging to an entirely different client. Knowing or guessing the reference associated with another client's resource is sufficient to retrieve it.",
+    "relevant_ids": ["T-025"],
+    "reasons": {
+      "T-025": "The query describes horizontal privilege escalation caused by failing to verify project membership before granting access to project files."
+    }
+  },
+  {
+    "id": "Q09",
+    "group": "semantic",
+    "query": "Information that should remain confined to a service-to-service exchange becomes visible to anyone with access to the application's diagnostic output. The exposure occurs specifically when an external dependency fails, because the failure-handling path preserves material that should never have been retained.",
+    "relevant_ids": ["T-010"],
+    "reasons": {
+      "T-010": "The query describes sensitive authentication information from outbound requests being exposed through application logs on request failure. The record specifically identifies plaintext API credentials in logged Authorization headers."
+    }
+  },
+  {
+    "id": "Q10",
+    "group": "semantic",
+    "query": "A user can be tricked into causing an operation on their account simply by visiting a page controlled by someone else. The user does not need to knowingly initiate the operation, and the application treats the resulting request as legitimate because it originates from a browser that has already established an authenticated relationship with the service.",
+    "relevant_ids": ["T-020"],
+    "reasons": {
+      "T-020": "The query describes an attacker-triggered state-changing operation accepted using the victim's existing authenticated browser context. The record covers cross-site POST requests accepted with an ambient session cookie."
+    }
+  },
+  {
+    "id": "Q11",
+    "group": "no_match",
+    "query": "My login endpoint allows unlimited password attempts without rate limiting or temporary account lockout.",
+    "relevant_ids": [],
+    "reasons": {}
+  },
+  {
+    "id": "Q12",
+    "group": "no_match",
+    "query": "My file download API accepts user-supplied paths containing parent-directory references, allowing access to files outside the intended upload folder.",
+    "relevant_ids": [],
+    "reasons": {}
+  },
+  {
+    "id": "Q13",
+    "group": "no_match",
+    "query": "My public API allows clients to send thousands of requests continuously without request throttling or usage limits.",
+    "relevant_ids": [],
+    "reasons": {}
+  },
+  {
+    "id": "Q14",
+    "group": "no_match",
+    "query": "My backend reflects arbitrary Origin headers in Access-Control-Allow-Origin, allowing every external website to make cross-origin requests.",
+    "relevant_ids": [],
+    "reasons": {}
+  },
+  {
+    "id": "Q15",
+    "group": "no_match",
+    "query": "My application can be embedded in an invisible iframe on another website, allowing attackers to trick users into clicking hidden controls.",
+    "relevant_ids": [],
+    "reasons": {}
+  }
+]
